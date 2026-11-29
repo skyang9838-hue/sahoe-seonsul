@@ -11,11 +11,18 @@ const STEPS = [
     text: '복사된 시트의 위쪽 메뉴에서 <b>확장 프로그램 → Apps Script</b>를 눌러요.' },
   { title: '새 배포', img: 'i03-deploy.png',
     text: '새로 열린 화면 오른쪽 위의 <b>배포 → 새 배포</b>를 눌러요.' },
-  { title: '배포하고 허용하기', img: 'i04-dialog.png',
-    text: '바꿀 것 없이 <b>배포</b>를 눌러요. 이어서 <b>액세스 승인</b> → 내 계정 선택.',
-    note: '“Google에서 확인하지 않은 앱”이 나오면 <b>고급</b> → <b>…(안전하지 않음)으로 이동</b> → <b>허용</b>. 내가 만든 사본이 내 시트에 쓰겠다는 허락이에요.' },
+  { title: '배포하고 승인 시작', img: 'i04-dialog.png',
+    text: '바꿀 것 없이 <b>배포</b>를 눌러요. 이어서 <b>액세스 승인</b> → 내 계정 선택.' },
+  { title: '경고 화면 넘어가기', img: 'a1-warning.png',
+    text: '<b>Advanced</b>(고급) → 맨 아래 <b>Go to … (unsafe)</b>(…(으)로 이동, 안전하지 않음)를 눌러요.',
+    note: '빨간 경고가 나와도 정상이에요. 구글 심사를 받지 않은 앱이라 뜨는 화면이고, 내가 만든 사본이 <b>내 시트</b>에 쓰는 거예요. 파란 <b>BACK TO SAFETY</b>는 누르지 마세요.' },
+  { title: '허용하기', img: 'a2-continue.png',
+    text: '화면을 맨 아래로 내려 <b>Continue</b>(계속)를 눌러요.',
+    note: '요청하는 권한은 <b>구글 시트 읽고 쓰기</b> 하나예요.' },
+  { title: '웹 앱 URL 열기', img: 'a3-url.png',
+    text: '“배포가 업데이트되었습니다” 창의 <b>웹 앱 URL</b>(파란 주소)을 눌러요.' },
   { title: '우리 반 주소 받기', img: 'i05-done.png',
-    text: '마지막 창의 <b>웹 앱 URL</b>을 눌러 열면 <b>우리 반 주소</b>가 나와요.',
+    text: '이 화면이 나오면 끝이에요. <b>우리 반 주소</b>를 복사해 두세요.',
     note: '학생도 선생님도 그 주소 하나만 써요. 선생님은 첫 화면 오른쪽 아래 <b>교사 관리</b> → 비밀번호 <b>teacher</b>' },
 ];
 
@@ -40,8 +47,8 @@ export function showSetup(root, badSid) {
       '<div class="st-side"><h2>' + (at + 1) + '. ' + s.title + '</h2><p class="st-text">' + s.text + '</p>' +
       (s.action || '') +
       (s.note ? '<p class="st-note">' + s.note + '</p>' : '') + '</div>' +
-      '<a class="st-shot" href="assets/setup/' + s.img + '?v=2" target="_blank" title="눌러서 크게 보기">' +
-      '<img src="assets/setup/' + s.img + '?v=2" alt="' + s.title + ' 화면"></a>';
+      '<a class="st-shot" href="assets/setup/' + s.img + '?v=3" target="_blank" title="눌러서 크게 보기">' +
+      '<img src="assets/setup/' + s.img + '?v=3" alt="' + s.title + ' 화면"></a>';
     root.querySelectorAll('.st-dots button').forEach((b, i) => b.setAttribute('aria-current', i === at ? 'step' : 'false'));
     prev.disabled = at === 0;
     next.disabled = at === STEPS.length - 1;
