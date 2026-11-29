@@ -44,7 +44,7 @@ const Q3 = { prompt: "3. <자료 3>을 읽고 불꽃식품의 경제활동에 �
 /* ─────────────────────────────────────────────
    2. 화면·상태
    ───────────────────────────────────────────── */
-import { API_URL, SCENES } from './config.js?v=13';
+import { API_URL, SID, BAD_SID, SCENES } from './config.js?v=14';
 const N_ANS = 9;
 // 답 칸: a0·a1 = 1번 (1) 기호(저장값 예 "ㄱㄷ"), a2·a3 = 1번 (2) 빈칸, a4·a5 = 2번 가)·나), a6·a7·a8 = 3번 가)·나) 문제점·나) 개선
 const ANSWER_LABELS = ["1번 (1) 가계", "1번 (1) 기업", "1번 (2) ①", "1번 (2) ②", "2번 가)", "2번 나)", "3번 가)", "3번 나) 앞", "3번 나) 뒤"];
@@ -53,7 +53,7 @@ const CH_FIELDS = [[0, 1, 2, 3], [4, 5], [6, 7, 8]];         // 장(패널) → 
 const FIELD_TAG = { 4: "가)", 5: "나)", 6: "가)", 7: "나) 다하지 못한 점", 8: "나) 개선할 방법" };
 const SYM = ["ㄱ", "ㄴ", "ㄷ", "ㄹ"], SYM_SHOW = ["㉠", "㉡", "㉢", "㉣"];
 // 저장 키 v3: 옛 4문항(6칸) 데이터와 섞이지 않게
-import { studentSrv, KEY_SRV, KEY_CLOSED, KEY_LOCAL } from './srv.js?v=4';
+import { studentSrv, KEY_SRV, KEY_CLOSED, KEY_LOCAL } from './srv.js?v=5';
 const S = { ban: "", num: "", row: 0, answers: blank(), submitted: false, submittedAt: "", progress: 0, flags: {},
   closed: false, editing: false, dirty: false, saving: false, failed: false, lastSavedAt: "", finalizing: false, base: "" };
 let H = {}, sfx = {}, mode = "start", roaming = false;   // roaming: 제출 뒤 마을 돌아다니기
@@ -96,7 +96,8 @@ const SRV = studentSrv(API_URL);   // 약속·로컬 스텁(window.__stub)은 sr
 /* ─────────────────────────────────────────────
    4. 저장 (로컬 즉시 + 서버 자동 저장·재시도)
    ───────────────────────────────────────────── */
-const lsKey = () => KEY_LOCAL + S.ban + ":" + S.num;
+// 반 서버에 연결된 기록은 둘러보기 기록과 다른 칸에 둔다 (둘러보기에서 쓴 답이 실제 수업 답에 섞이지 않게, 11/29)
+const lsKey = () => (API_URL ? "kkokko3d-v3-live:" + SID + ":" : KEY_LOCAL) + S.ban + ":" + S.num;
 function lsSave() { if (!S.ban) return; try { localStorage.setItem(lsKey(), JSON.stringify({ answers: S.answers, pending: S.dirty, progress: S.progress, flags: S.flags, base: S.base })); } catch (e) {} }
 function lsLoad() { try { const v = localStorage.getItem(lsKey()); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
 export function saveLocal(gs) { if (gs) { S.flags = Object.assign({}, gs.flags); S.progress = Math.max(S.progress, gs.progress || 0); } lsSave(); }
@@ -395,6 +396,7 @@ function closeAsk(ok) {
    7. 시작·끝
    ───────────────────────────────────────────── */
 function start() {
+  if (BAD_SID) { $("start-msg").textContent = "주소가 잘렸어요. 선생님이 준 주소로 다시 들어와 주세요."; return; }   // 답이 갈 곳이 없다
   if ($("btn-start").disabled || mode !== "start") return;
   const ban = digits($("in-ban").value), num = digits($("in-num").value);
   if (!$("in-ban").value || !$("in-num").value) { $("start-msg").textContent = "반과 번호를 모두 적어 주세요."; return; }
@@ -496,7 +498,7 @@ function resetFromURL() {
     Object.keys(localStorage).forEach((k) => { if (k.indexOf(KEY_LOCAL) === 0) { const [b, n] = k.slice(KEY_LOCAL.length).split(':'); if (hit(b, n)) { localStorage.removeItem(k); cnt++; } } });
     if (r === 'all') localStorage.removeItem(KEY_CLOSED);
     console.log('초기화', r, cnt);
-    history.replaceState(null, '', location.pathname);
+    const u = new URLSearchParams(location.search); u.delete('reset'); history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u.toString().replace(/=(?=&|$)/g, '') : ''));
     setTimeout(() => toast(r === 'all' ? '이 컴퓨터의 시험 기록을 모두 지웠어요.' : ban + '반 ' + num + '번 기록을 지웠어요. (' + cnt + '개)'), 300);
   } catch (e) {}
 }

@@ -84,7 +84,7 @@ function seed() {
   section('학생 화면의 교사 관리 버튼 (11/16 사용자: 작게 하나만)');
   const idx = fs.readFileSync(path.join(GAME, 'index.html'), 'utf8');
   const studentJs = ['main.js', 'exam.js', 'story.js', 'config.js', 'chars.js', 'toon.js', 'srv.js'].map((f) => fs.readFileSync(path.join(GAME, 'src', f), 'utf8')).join('\n');
-  check((idx.match(/teacher\.html/g) || []).length === 1 && !/print\.html/.test(idx), 'index.html에 교사 관리 링크 하나만, 답안집 링크 없음');
+  check((idx.match(/href="teacher\.html"/g) || []).length === 2 && !/print\.html/.test(idx), 'index.html의 교사 화면 길은 교사 관리 + 둘러보기 띠의 만들기 링크뿐, 답안집 링크 없음');
   check(!/teacher\.html|print\.html|teacher\.js|teacher-core/.test(studentJs), '학생 쪽 스크립트에 교사 화면 주소 없음');
   const tchSrc = ['teacher.js', 'teacher-core.js', 'print.js', 'items.js'].map((f) => fs.readFileSync(path.join(GAME, 'src', f), 'utf8')).join('\n');
   const privKw = path.join(ROOT, 'server', 'private', 'keywords.json');

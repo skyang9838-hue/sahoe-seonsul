@@ -56,16 +56,16 @@ var SORT_QUIET = 180;       // sortSheets: 최근 이 초 안에 학생 저장·
 var GAME_BASE = 'https://skyang9838-hue.github.io/sahoe-seonsul/';
 
 /**
- * 서버 주소(/exec)를 브라우저로 열면 = 우리 학교 전용 주소 안내 (11/28 우리 학교용 설치).
- * 다른 학교 선생님은 사본 시트 → 웹 앱 배포 → 나온 주소를 열기만 하면 학생용·교사용 주소를 받는다(어디에 붙여 넣을 필요 없음).
+ * 서버 주소(/exec)를 브라우저로 열면 = 우리 반 주소 안내 (11/28 설치 안내, 11/29 주소 하나로).
+ * 다른 학교 선생님은 사본 시트 → 웹 앱 배포 → 나온 주소를 열기만 하면 우리 반 주소를 받는다(어디에 붙여 넣을 필요 없음).
  * 게임은 POST만 쓰므로 GET은 이 안내 화면 전용. ?ping 이면 예전처럼 JSON.
  */
 function doGet(e) {
   if (e && e.parameter && 'ping' in e.parameter) return json_({ ok: true, msg: '꼬꼬의 첫 출근 서버가 켜져 있어요. 게임에서 POST로 부릅니다.' });
   var url = String(ScriptApp.getService().getUrl() || '');
-  var m = /\/s\/([A-Za-z0-9_-]+)\/(exec|dev)/.exec(url);
+  var m = /\/s\/([A-Za-z0-9_-]+)\/exec/.exec(url);   // dev(테스트) 주소는 학생이 못 들어온다
   var id = m ? m[1] : '';
-  var game = GAME_BASE + '?s=' + id, teacher = GAME_BASE + 'teacher.html?s=' + id;
+  var game = GAME_BASE + '?s=' + id;
   var row = function (label, sub, link) {
     return '<div class="box"><div class="lab">' + label + '</div><div class="sub">' + sub + '</div>' +
       '<div class="url"><input readonly value="' + link + '" onclick="this.select()"><button onclick="navigator.clipboard.writeText(this.previousSibling.value);this.textContent=\'복사됨\'">복사</button>' +
@@ -75,12 +75,13 @@ function doGet(e) {
     '<style>body{margin:0;background:#fdf6ea;font-family:"Malgun Gothic",sans-serif;color:#3b2a1e}main{max-width:720px;margin:0 auto;padding:40px 20px}' +
     'h1{font-size:26px;margin:0 0 6px}p{line-height:1.6;margin:0 0 18px;color:#6b5b4c}.box{background:#fff;border:2px solid #ead9bf;border-radius:16px;padding:18px 20px;margin:0 0 14px}' +
     '.lab{font-weight:700;font-size:19px}.sub{color:#8a7a69;font-size:14px;margin:2px 0 10px}.url{display:flex;gap:8px}input{flex:1;min-width:0;font-size:14px;padding:9px 10px;border:1px solid #d9c7ab;border-radius:10px;background:#fffdf8}' +
-    'button,a{font-size:14px;padding:9px 14px;border-radius:10px;border:0;background:#f08a24;color:#fff;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap}a{background:#3b2a1e}.ok{color:#2f7d32;font-weight:700}</style></head><body><main>' +
-    '<h1>🐥 꼬꼬의 첫 출근 · 우리 학교 주소</h1><p class="ok">설치가 끝났어요. 학생 답은 이 시트(선생님 구글 드라이브)에만 저장됩니다.</p>' +
-    (id ? row('학생용 게임 주소', '학생에게 이 주소를 나눠 주세요.', game) + row('교사 화면 주소', '판정 확인·확정·마감·답안집. 처음 비밀번호는 teacher', teacher)
+    'button,a{font-size:14px;padding:9px 14px;border-radius:10px;border:0;background:#f08a24;color:#fff;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap}a{background:#3b2a1e}.how{margin-top:8px;font-size:17px;line-height:1.7}.ok{color:#2f7d32;font-weight:700}</style></head><body><main>' +
+    '<h1>🐥 꼬꼬의 첫 출근 · 우리 반 주소</h1><p class="ok">설치가 끝났어요. 학생 답은 이 시트(선생님 구글 드라이브)에만 저장됩니다.</p>' +
+    (id ? row('우리 반 주소', '학생도 선생님도 이 주소 하나예요. 즐겨찾기 해 두세요.', game) +
+          '<div class="box"><div class="lab">선생님은 이렇게</div><div class="how">위 주소 열기 → 첫 화면 오른쪽 아래 <b>교사 관리</b> → 비밀번호 <b>teacher</b></div></div>'
         : '<div class="box">주소를 읽지 못했어요. Apps Script의 배포 → 배포 관리에서 웹 앱 URL을 다시 열어 주세요.</div>') +
-    '<p>이 화면은 서버 주소를 열 때마다 다시 볼 수 있어요. 수업 전에 학생용 주소로 없는 반(예: 9반)으로 한 번 해 보세요.</p></main></body></html>';
-  return HtmlService.createHtmlOutput(html).setTitle('꼬꼬의 첫 출근 · 우리 학교 주소').addMetaTag('viewport', 'width=device-width, initial-scale=1');
+    '<p>이 화면은 웹 앱 URL을 열 때마다 다시 볼 수 있어요. 수업 전에 우리 반 주소로 없는 반(예: 9반)으로 한 번 해 보세요.</p></main></body></html>';
+  return HtmlService.createHtmlOutput(html).setTitle('꼬꼬의 첫 출근 · 우리 반 주소').addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 
 function doPost(e) {
@@ -340,7 +341,7 @@ function write_(b, final) {
 
 function login_(pw) {
   // 11/16 사용자: 비밀번호는 쉽게 'teacher'로 (게임 화면의 작은 '교사 관리' 버튼으로 들어옴)
-  // 11/24: 매뉴얼 공개 대비 — 효성남초 실서버만 Secret.js(깃 밖)의 TEACHER_PW_OVERRIDE로 바꿈. 없으면 'teacher'
+  // 11/29 사용자: 모두 'teacher'로 통일. (Secret.js의 TEACHER_PW_OVERRIDE가 있으면 그 값 — 지금은 안 씀)
   var real = (typeof TEACHER_PW_OVERRIDE !== 'undefined' && TEACHER_PW_OVERRIDE) ? String(TEACHER_PW_OVERRIDE) : 'teacher';
   var cache = CacheService.getScriptCache();
   var fails = Number(cache.get('pwfail')) || 0;

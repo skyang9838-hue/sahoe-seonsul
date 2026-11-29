@@ -114,7 +114,7 @@ section('라우팅');
   const get = JSON.parse(g.ctx.doGet({ parameter: { ping: '' } }).getContent());
   check(get.ok === true, 'doGet ?ping은 켜져 있다는 JSON');
   const page = g.ctx.doGet({ parameter: {} }).getContent();
-  check(page.includes('sahoe-seonsul/?s=AKfycbTESTdeploymentID_0123456789') && page.includes('teacher.html?s=AKfycbTESTdeploymentID_0123456789'), '서버 주소를 열면 이 배포 ID가 든 학생용·교사용 주소 안내');
+  check(page.includes('sahoe-seonsul/?s=AKfycbTESTdeploymentID_0123456789') && !page.includes('teacher.html') && page.includes('교사 관리'), '서버 주소를 열면 이 배포 ID가 든 우리 반 주소 하나 + 교사 관리 안내');
   check(g.post('{깨진').ok === false, '깨진 JSON은 ok:false');
   check(/알 수 없는/.test(g.post({ action: 'hack' }).msg), '모르는 action은 거부');
   check(g.post({}).ok === false, 'action 없음은 거부');

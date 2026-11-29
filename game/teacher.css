@@ -191,3 +191,33 @@ mark.kw-y{background:var(--hl-y);color:inherit;border-radius:4px;padding:0 2px;b
   .cards{grid-template-columns:1fr}
 }
 .detail .fld .fl{flex:0 0 96px;min-width:0;white-space:normal}
+
+/* 우리 반 게임 만들기 (11/29, setup.js). 넓으면 왼쪽 설명 · 오른쪽 그림, 좁으면(시트 창을 옆에 둘 때) 위아래 */
+.setup-card{width:min(1060px,100%);background:var(--card);border-radius:22px;padding:22px 32px 18px;box-shadow:0 2px 6px rgba(0,0,0,.04),0 20px 50px rgba(0,0,0,.08);text-align:center;margin:auto}
+.setup-card h1{margin:0;font-size:24px;letter-spacing:-.03em}
+.st-sub{margin:2px 0 10px;color:var(--sub);font-size:13.5px}
+.st-bad{margin:0 0 10px;color:#d70015;font-size:13.5px}
+.st-dots{display:flex;justify-content:center;gap:8px;list-style:none;margin:0 0 12px;padding:0}
+.st-dots button{width:30px;height:30px;border-radius:50%;border:0;background:#e8e8ed;color:var(--sub);font-weight:700}
+.st-dots button[aria-current="step"]{background:var(--brand);color:#fff}
+.st-body{display:flex;flex-direction:column;align-items:center;gap:10px}
+.st-body h2{margin:0 0 6px;font-size:20px}
+.st-text{margin:0 0 10px;font-size:16px;word-break:keep-all}
+.st-open{display:inline-block;margin:0 0 10px;padding:10px 22px;border-radius:999px;background:var(--brand);color:#fff;font-weight:700;text-decoration:none}
+.st-open:hover{background:var(--brand-d)}
+.st-shot{display:flex;justify-content:center;min-width:0;max-width:100%}
+.st-shot img{display:block;max-width:100%;max-height:min(420px,48vh);object-fit:contain;border:1px solid var(--line);border-radius:12px;cursor:zoom-in}
+.st-note{margin:0;padding:10px 14px;border-radius:12px;background:#fff6d6;font-size:14px;text-align:left;word-break:keep-all}
+@media (min-width:900px){
+  .st-body{display:grid;grid-template-columns:310px minmax(0,1fr);gap:24px;align-items:center;min-height:min(420px,52vh)}
+  .st-side{text-align:left}
+  .st-shot img{max-height:min(440px,54vh)}
+}
+.st-nav{display:flex;justify-content:space-between;margin-top:12px}
+.st-nav button{padding:9px 22px;border:0;border-radius:999px;background:#e8e8ed;font-weight:600}
+.st-nav .st-next{background:var(--ink);color:#fff}
+.st-nav button:disabled{opacity:.35;cursor:default}
+.st-have{margin-top:8px;font-size:13.5px;color:var(--sub);text-align:left}
+.st-have summary{cursor:pointer;text-align:center}
+.st-links{display:flex;justify-content:center;gap:22px;margin-top:6px}
+.st-links a,.login-mode a{color:var(--brand);font-size:13.5px;text-decoration:none}

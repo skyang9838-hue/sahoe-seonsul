@@ -1,9 +1,9 @@
 // 교사 화면(teacher.html)과 반별 답안집(print.html)이 같이 쓰는 것:
 //   서버 연결(srv.js teacherSrv) · 로그인 상자 · 반 자료 불러오기 · 채점(scorer.js 그대로) · 확정/임시 판정 합치기 · 답 칠하기
 // 인정 단어는 로그인 뒤 서버 keywords()(로컬 스텁이면 스텁 규칙)에서만 받는다. 이 파일에도 학생 화면 코드에도 넣지 않는다.
-import { API_URL, KEEP_Q } from './config.js?v=13';
+import { API_URL, KEEP_Q } from './config.js?v=14';
 export { KEEP_Q };
-import { teacherSrv } from './srv.js?v=4';
+import { teacherSrv } from './srv.js?v=5';
 import { gradeAnswers, totalFrom, FIELDS } from './scorer.js?v=4';
 import { ITEM_FIELDS } from './items.js?v=2';
 
@@ -190,7 +190,7 @@ export function loginBox(root, onOk) {
     '<input id="lg-pw" type="password" autocomplete="current-password" required>' +
     '<button id="lg-go" type="submit">들어가기</button>' +
     '<div id="lg-msg" class="login-msg" role="alert"></div>' +
-    (T.live ? '' : '<p class="login-mode">로컬 시험 모드 — 서버 주소가 비어 있어 이 컴퓨터에 저장된 답을 봐요.</p>') +
+    (T.live ? '' : '<p class="login-mode">미리 보기 · 비밀번호 <b>teacher</b><br>이 컴퓨터에서 해 본 답만 보여요. · <a href="teacher.html">우리 반 게임 만들기</a></p>') +
     '<a class="login-back" href="./' + (KEEP_Q ? '?' + KEEP_Q : '') + '">← 게임 화면으로</a>' +
     '</form>';
   const f = root.querySelector('form'), pw = root.querySelector('#lg-pw'), msg = root.querySelector('#lg-msg'), go = root.querySelector('#lg-go');

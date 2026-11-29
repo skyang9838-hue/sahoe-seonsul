@@ -7,7 +7,7 @@
 <!-- 글꼴은 직접 둔다(assets/fonts, 필요한 글자만 뽑은 woff2) — 늦게 받아지거나 막혀서 패널 글자가 넘치지 않게 -->
 <link rel="preload" href="assets/fonts/Jua-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/GowunDodum-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=18">
 <link rel="stylesheet" href="exam.css?v=27">
 <script type="importmap">
 { "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
@@ -74,7 +74,7 @@
         </div>
         <a id="teacher-link" href="teacher.html" tabindex="-1">교사 관리</a>
         <script>(function () { var q = new URLSearchParams(location.search), s = q.get('s') || ''; var el = document.getElementById('teacher-link');
-          if (q.has('stub')) el.search = '?stub'; else if (/^[A-Za-z0-9_-]{20,120}$/.test(s)) el.search = '?s=' + s; })();</script>
+          if (q.has('stub')) el.search = '?stub'; else if (/^[A-Za-z0-9_-]{20,120}$/.test(s)) el.search = '?s=' + s; else if (q.has('s')) el.search = location.search; })();</script>
       </div>
 
       <div id="ex-panel" class="hide" role="dialog" aria-modal="true">
@@ -145,6 +145,14 @@
     </div>
   </div>
 
+  <!-- 반 서버(?s=)에 연결되지 않은 둘러보기 안내 (11/29). 첫 화면에서는 선생님용 '만들기' 길도 보인다 -->
+  <div id="preview-band" class="hide" role="note"><span></span><a href="teacher.html">선생님: 우리 반 게임 만들기 →</a></div>
+  <script>(function () { var q = new URLSearchParams(location.search), s = q.get('s') || '';
+    if (!q.has('stub') && /^[A-Za-z0-9_-]{20,120}$/.test(s)) return;
+    var el = document.getElementById('preview-band'); el.classList.remove('hide');
+    if (!q.has('stub') && q.has('s')) el.lastElementChild.search = location.search;
+    el.firstElementChild.textContent = !q.has('stub') && q.has('s') ? '주소가 잘렸어요. 선생님이 준 주소를 다시 확인해요' : '둘러보기 · 답이 선생님께 가지 않아요'; })();</script>
+
   <div id="loading"><div class="ld-title">꼬꼬의 첫 출근</div><div class="ld-bar"><div id="ld-fill"></div></div><div id="ld-msg">마을을 짓는 중…</div></div>
   <div id="fps"></div>
 </div>
@@ -160,6 +168,6 @@
   setTimeout(fail, 150000);
 })();
 </script>
-<script type="module" src="src/main.js?v=38"></script>
+<script type="module" src="src/main.js?v=39"></script>
 </body>
 </html>

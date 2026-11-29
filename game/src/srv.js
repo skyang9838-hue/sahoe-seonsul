@@ -107,9 +107,10 @@ export function studentSrv(API_URL) {
    토큰은 sessionStorage에 둔다(탭을 닫으면 다시 로그인).
    ───────────────────────────────────────────── */
 export function teacherSrv(API_URL, opts = {}) {
+  const KEY_TOK = API_URL ? KEY_TOKEN + ':' + API_URL.slice(-32) : KEY_TOKEN;   // 서버마다 따로 (미리 보기 로그인이 반 화면에 따라오지 않게)
   let token = '';
-  try { token = sessionStorage.getItem(KEY_TOKEN) || ''; } catch (e) {}
-  const setToken = (t) => { token = t || ''; try { if (token) sessionStorage.setItem(KEY_TOKEN, token); else sessionStorage.removeItem(KEY_TOKEN); } catch (e) {} };
+  try { token = sessionStorage.getItem(KEY_TOK) || ''; } catch (e) {}
+  const setToken = (t) => { token = t || ''; try { if (token) sessionStorage.setItem(KEY_TOK, token); else sessionStorage.removeItem(KEY_TOK); } catch (e) {} };
   const netFail = () => ({ ok: false, net: true, msg: '서버와 연결하지 못했어요. 잠시 뒤 다시 눌러 주세요.' });
   const api = API_URL ? liveTeacher(API_URL) : stubTeacher(opts);
   const wrap = (action, needToken) => (p = {}) => {
