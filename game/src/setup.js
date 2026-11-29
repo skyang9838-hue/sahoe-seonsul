@@ -40,8 +40,8 @@ export function showSetup(root, badSid) {
       '<div class="st-side"><h2>' + (at + 1) + '. ' + s.title + '</h2><p class="st-text">' + s.text + '</p>' +
       (s.action || '') +
       (s.note ? '<p class="st-note">' + s.note + '</p>' : '') + '</div>' +
-      '<a class="st-shot" href="assets/setup/' + s.img + '?v=1" target="_blank" title="눌러서 크게 보기">' +
-      '<img src="assets/setup/' + s.img + '?v=1" alt="' + s.title + ' 화면"></a>';
+      '<a class="st-shot" href="assets/setup/' + s.img + '?v=2" target="_blank" title="눌러서 크게 보기">' +
+      '<img src="assets/setup/' + s.img + '?v=2" alt="' + s.title + ' 화면"></a>';
     root.querySelectorAll('.st-dots button').forEach((b, i) => b.setAttribute('aria-current', i === at ? 'step' : 'false'));
     prev.disabled = at === 0;
     next.disabled = at === STEPS.length - 1;

@@ -64,24 +64,42 @@ function doGet(e) {
   if (e && e.parameter && 'ping' in e.parameter) return json_({ ok: true, msg: '꼬꼬의 첫 출근 서버가 켜져 있어요. 게임에서 POST로 부릅니다.' });
   var url = String(ScriptApp.getService().getUrl() || '');
   var m = /\/s\/([A-Za-z0-9_-]+)\/exec/.exec(url);   // dev(테스트) 주소는 학생이 못 들어온다
-  var id = m ? m[1] : '';
-  var game = GAME_BASE + '?s=' + id;
-  var row = function (label, sub, link) {
-    return '<div class="box"><div class="lab">' + label + '</div><div class="sub">' + sub + '</div>' +
-      '<div class="url"><input readonly value="' + link + '" onclick="this.select()"><button onclick="navigator.clipboard.writeText(this.previousSibling.value);this.textContent=\'복사됨\'">복사</button>' +
-      '<a href="' + link + '" target="_blank">열기</a></div></div>';
-  };
-  var html = '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
-    '<style>body{margin:0;background:#fdf6ea;font-family:"Malgun Gothic",sans-serif;color:#3b2a1e}main{max-width:720px;margin:0 auto;padding:40px 20px}' +
-    'h1{font-size:26px;margin:0 0 6px}p{line-height:1.6;margin:0 0 18px;color:#6b5b4c}.box{background:#fff;border:2px solid #ead9bf;border-radius:16px;padding:18px 20px;margin:0 0 14px}' +
-    '.lab{font-weight:700;font-size:19px}.sub{color:#8a7a69;font-size:14px;margin:2px 0 10px}.url{display:flex;gap:8px}input{flex:1;min-width:0;font-size:14px;padding:9px 10px;border:1px solid #d9c7ab;border-radius:10px;background:#fffdf8}' +
-    'button,a{font-size:14px;padding:9px 14px;border-radius:10px;border:0;background:#f08a24;color:#fff;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap}a{background:#3b2a1e}.how{margin-top:8px;font-size:17px;line-height:1.7}.ok{color:#2f7d32;font-weight:700}</style></head><body><main>' +
-    '<h1>🐥 꼬꼬의 첫 출근 · 우리 반 주소</h1><p class="ok">설치가 끝났어요. 학생 답은 이 시트(선생님 구글 드라이브)에만 저장됩니다.</p>' +
-    (id ? row('우리 반 주소', '학생도 선생님도 이 주소 하나예요. 즐겨찾기 해 두세요.', game) +
-          '<div class="box"><div class="lab">선생님은 이렇게</div><div class="how">위 주소 열기 → 첫 화면 오른쪽 아래 <b>교사 관리</b> → 비밀번호 <b>teacher</b></div></div>'
-        : '<div class="box">주소를 읽지 못했어요. Apps Script의 배포 → 배포 관리에서 웹 앱 URL을 다시 열어 주세요.</div>') +
-    '<p>이 화면은 웹 앱 URL을 열 때마다 다시 볼 수 있어요. 수업 전에 우리 반 주소로 없는 반(예: 9반)으로 한 번 해 보세요.</p></main></body></html>';
+  var html = welcomePage_(m ? m[1] : '');
   return HtmlService.createHtmlOutput(html).setTitle('꼬꼬의 첫 출근 · 우리 반 주소').addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+/** 설치 완료 화면: 게임 첫 화면과 같은 모습(포스터 하늘에 제목, 크림색 카드, 주황 단추). id는 [A-Za-z0-9_-]만 들어온다. */
+function welcomePage_(id) {
+  var game = GAME_BASE + '?s=' + id;
+  var css = 'html,body{margin:0;min-height:100%}' +
+    'body{min-height:100vh;background:#a9d8f5 url(' + GAME_BASE + 'assets/title/poster.jpg?v=2) center top/cover no-repeat fixed;font-family:"Gowun Dodum","Malgun Gothic",sans-serif;color:#3b2a1e;text-align:center}' +
+    'main{padding:8px 14px 18px}' +
+    'h1{margin:0 0 8px;line-height:1.2;font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400;font-size:clamp(38px,6vw,62px);color:#fff;letter-spacing:2px;-webkit-text-stroke:2px #8a3510;text-shadow:0 5px 0 #c24d18,0 9px 0 rgba(59,42,30,.3)}' +
+    '.card{box-sizing:border-box;width:min(660px,100%);margin:0 auto;padding:14px 22px 12px;background:rgba(255,248,236,.95);border:3px solid rgba(59,42,30,.8);border-radius:22px;box-shadow:0 6px 0 rgba(0,0,0,.2)}' +
+    'h2{margin:0 0 10px;font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400;font-size:25px}' +
+    '.url{display:flex;gap:8px;margin-bottom:12px}' +
+    'input{flex:1;min-width:0;font:inherit;font-size:14px;padding:9px 12px;border:2px solid #e6d6c0;border-radius:12px;background:#fff;color:#3b2a1e}' +
+    'button,.go{font-family:Jua,"Malgun Gothic",sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}' +
+    'button{font-size:17px;padding:8px 18px;border:2px solid #3b2a1e;border-bottom-width:5px;border-radius:12px;background:#fff;color:#3b2a1e}' +
+    '.go{display:inline-block;font-size:23px;padding:10px 40px;border:2px solid #c24d18;border-radius:16px;background:#e8662c;color:#fff;box-shadow:0 5px 0 #8a3510}' +
+    '.go:active{transform:translateY(3px);box-shadow:0 2px 0 #8a3510}' +
+    'ol{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px;padding:0}' +
+    'li{flex:1 1 170px;background:#fff;border:2px solid #ead9bf;border-radius:14px;padding:8px 8px 9px;font-size:13.5px;line-height:1.5;word-break:keep-all}' +
+    'li b{display:block;font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400;font-size:16px;color:#c24d18}' +
+    '.fine{margin:0;font-size:12.5px;color:#7a6555;word-break:keep-all}';
+  var body = id
+    ? '<h2>설치 끝! 우리 반 게임이 생겼어요</h2>' +
+      '<div class="url"><input id="u" readonly aria-label="우리 반 주소" value="' + game + '" onclick="this.select()">' +
+      '<button type="button" onclick="var u=document.getElementById(\'u\'),b=this;u.select();try{document.execCommand(\'copy\')}catch(e){}if(navigator.clipboard)navigator.clipboard.writeText(u.value).catch(function(){});b.textContent=\'복사됨!\'">주소 복사</button></div>' +
+      '<a class="go" href="' + game + '" target="_blank" rel="noopener">우리 반 게임 열기</a>' +
+      '<ol><li><b>① 즐겨찾기</b>게임을 열고 Ctrl + D</li>' +
+      '<li><b>② 학생에게</b>이 주소를 그대로 알려 주세요</li>' +
+      '<li><b>③ 선생님은</b>첫 화면 오른쪽 아래 교사 관리 → 비밀번호 teacher</li></ol>' +
+      '<p class="fine">학생 답은 선생님 구글 시트에만 저장돼요. 수업 전에 없는 반(예: 9반)으로 한 번 해 보세요.</p>'
+    : '<h2>주소를 읽지 못했어요</h2><p class="fine">Apps Script의 배포 → 배포 관리에서 웹 앱 URL을 다시 열어 주세요.</p>';
+  return '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">' +
+    '<style>' + css + '</style></head><body><main><h1>꼬꼬의 첫 출근</h1><section class="card">' + body + '</section></main></body></html>';
 }
 
 function doPost(e) {
