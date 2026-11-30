@@ -5,7 +5,7 @@ export const COPY_URL = 'https://docs.google.com/spreadsheets/d/1oE3Y1klaE61DNs-
 const STEPS = [
   { title: '사본 만들기', img: 'i01-copy.png',
     text: '아래 단추를 누르면 새 탭이 열려요. 거기서 파란 <b>사본 만들기</b>를 눌러요.',
-    note: '<b>AIEP 계정</b>으로 로그인해 주세요.',
+    note: '구글 계정으로 로그인해 주세요. <b>개인 지메일</b>도 <b>AIEP 계정</b>도 괜찮아요.',
     action: '<a class="st-open" href="' + COPY_URL + '" target="_blank" rel="noopener">사본 만들기 열기</a>' },
   { title: 'Apps Script 열기', img: 'i02-menu.png',
     text: '복사된 시트의 위쪽 메뉴에서 <b>확장 프로그램 → Apps Script</b>를 눌러요.' },

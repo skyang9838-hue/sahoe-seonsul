@@ -3,7 +3,7 @@
 import { T, ITEMS, esc, judge, needsCheck, loadKeywords, loadClass, syncAuto, prepItems, prepTotal,
   paint, itemFields, itemHasYellow, itemGreenOnly, loginBox, KEEP_Q } from './teacher-core.js?v=9';
 import { SETUP, BAD_SID } from './config.js?v=14';
-import { showSetup } from './setup.js?v=4';
+import { showSetup } from './setup.js?v=5';
 import { Q1, Q2, Q3, FIELD_NAME, symShow } from './items.js?v=2';
 
 const $ = (id) => document.getElementById(id);
